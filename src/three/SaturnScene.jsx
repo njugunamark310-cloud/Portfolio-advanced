@@ -14,3 +14,12 @@ function makePlanetTexture() {
   c.width = w
   c.height = h
   const ctx = c.getContext('2d')
+
+   const grad = ctx.createLinearGradient(0, 0, 0, h)
+  const stops = [
+    '#8d7350', '#c9a875', '#e2c896', '#b99263', '#d8b985',
+    '#a8845a', '#e6cf9f', '#c4a06e', '#ddc08c', '#9c7a52', '#7d6445',
+  ]
+  stops.forEach((s, i) => grad.addColorStop(i / (stops.length - 1), s))
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, w, h)
