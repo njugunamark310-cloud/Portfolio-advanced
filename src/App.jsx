@@ -106,7 +106,19 @@ function App() {
 
         <div className="hero-section">
           <span>01 / THE JOURNEY BEGINS</span>
-          <span>EXPLORING THE DIGITAL UNIVERSE</span>
+          <span>Explore the digital universe</span>
+        </div>
+
+        <div className="scroll-indicator">
+          <span />
+          SCROLL TO EXPLORE 
+        </div>
+      </section>
+
+      <section id="about" className="about-section">
+        <div className="section-heading">
+          <p>01-ABOUT ME</p>
+          <span>THE PERSON BEHIND THE CODE</span>
         </div>
       </section>
     </main>
