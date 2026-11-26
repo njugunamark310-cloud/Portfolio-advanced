@@ -159,6 +159,14 @@ function App() {
         </div>
       </section>
 
+      <section id="projects" className="projects-section">
+        <div className="section-heading">
+          <p>02-SELECTED WORK</p>
+          <span>A COLLECTION OF THINGS I'VE BUILT</span>
+        </div>
+
+        
+
       
 
         
