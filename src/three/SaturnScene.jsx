@@ -101,3 +101,35 @@ function makeGlowTexture(color = '120,150,255') {
   ctx.fillRect(0, 0, 256, 256)
   return new THREE.CanvasTexture(c)
 }
+
+function Atmosphere() {
+  const material = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        transparent: true,
+        side: THREE.BackSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        vertexShader: /* glsl */ `
+          varying vec3 vNormal;
+          void main() {
+            vNormal = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: /* glsl */ `
+          varying vec3 vNormal;
+          void main() {
+            float i = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.5);
+            gl_FragColor = vec4(1.0, 0.82, 0.55, 1.0) * clamp(i, 0.0, 1.0) * 1.6;
+          }
+        `,
+      }),
+    []
+  )
+  return (
+    <mesh scale={1.18} material={material}>
+      <sphereGeometry args={[1.15, 64, 64]} />
+    </mesh>
+  )
+}
