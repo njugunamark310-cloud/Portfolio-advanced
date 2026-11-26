@@ -74,6 +74,10 @@ function App() {
           Let's talk <span></span>
         </a>
       </nav>
+
+      <section id="home" className="hero-section">
+        
+      </section>
     </main>
   )
 }
