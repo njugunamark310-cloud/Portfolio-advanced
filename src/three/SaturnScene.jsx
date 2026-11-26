@@ -368,3 +368,49 @@ const KEYS = [
   { p: 0.66, x: 0.0,   y: 0.14,  d: 7.6, az: -0.45, el: -0.06 }, // pull back, centered
   { p: 1.0,  x: 0.0,   y: 0.3,   d: 3.5, az: 0.1,   el: 0.62 },  // finale: huge, looking over the rings
 ]
+
+const smooth = (t) => t * t * (3 - 2 * t)
+
+function sampleKeys(p) {
+  let i = 0
+  while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++
+  const a = KEYS[i]
+  const b = KEYS[i + 1]
+  const t = smooth(THREE.MathUtils.clamp((p - a.p) / (b.p - a.p), 0, 1))
+  const L = (k) => a[k] + (b[k] - a[k]) * t
+  return { x: L('x'), y: L('y'), d: L('d'), az: L('az'), el: L('el') }
+}
+
+function CameraRig({ input, reduced }) {
+  useFrame((state, delta) => {
+    const s = input.current
+    const t = state.clock.elapsedTime
+
+ // smooth the raw scroll value so motion feels cinematic, not jittery
+    s.sp = THREE.MathUtils.damp(s.sp, s.scroll, reduced ? 20 : 3, delta)
+    const k = sampleKeys(s.sp)
+
+    // intro: start far away and ease in
+    const intro = reduced ? 1 : Math.min(t / 3.2, 1)
+    const ie = 1 - Math.pow(1 - intro, 4)
+
+    const aspect = state.size.width / state.size.height
+    const narrow = aspect < 1
+    const dist = k.d * (narrow ? 1 + (1 - aspect) * 1.5 : 1) * (1 + (1 - ie) * 1.2)
+    const visH = 2 * Math.tan(THREE.MathUtils.degToRad(state.camera.fov / 2)) * dist
+    const visW = visH * aspect
+
+    const tx = k.x * (narrow ? 0.35 : 1) * visW + s.mx * 0.25
+    const ty = k.y * visH + s.my * 0.15
+    const az = k.az + s.mx * 0.12 + Math.sin(t * 0.1) * 0.03
+    const el = k.el + s.my * 0.06
+
+    state.camera.position.set(
+      tx + Math.sin(az) * Math.cos(el) * dist,
+      ty + Math.sin(el) * dist,
+      Math.cos(az) * Math.cos(el) * dist
+    )
+    state.camera.lookAt(tx, ty, 0)
+  })
+  return null
+}
