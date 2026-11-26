@@ -414,3 +414,88 @@ function CameraRig({ input, reduced }) {
   })
   return null
 }
+
+/* Root */
+export default function SaturnScene() {
+  // scroll / mouse live in a ref so nothing re-renders
+  const input = useRef({ scroll: 0, sp: 0, mx: 0, my: 0 })
+  const [dpr, setDpr] = useState(1.5)
+
+  const reduced = useMemo(
+    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    []
+  )
+
+  useEffect(() => {
+    const s = input.current
+    const root = document.documentElement
+
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      s.scroll = max > 0 ? THREE.MathUtils.clamp(window.scrollY / max, 0, 1) : 0
+      root.style.setProperty('--scroll', s.scroll.toFixed(4))
+    }
+    const move = (e) => {
+      s.mx = (e.clientX / window.innerWidth) * 2 - 1
+      s.my = -((e.clientY / window.innerHeight) * 2 - 1)
+      root.style.setProperty('--mx', `${e.clientX}px`)
+      root.style.setProperty('--my', `${e.clientY}px`)
+    }
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('pointermove', move, { passive: true })
+    const ro = new ResizeObserver(update)
+    ro.observe(document.body)
+
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('pointermove', move)
+      ro.disconnect()
+    }
+  }, [])
+
+  return (
+    <div className="saturn-bg" aria-hidden="true">
+      <Canvas
+        shadows
+        camera={{ position: [0, 1, 16], fov: 45, near: 0.1, far: 200 }}
+        dpr={[1, dpr]}
+        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+      >
+        <PerformanceMonitor onDecline={() => setDpr(1)} />
+
+        <color attach="background" args={[BG]} />
+        <fog attach="fog" args={[BG, 30, 90]} />
+
+        <ambientLight intensity={0.22} />
+        <directionalLight
+          position={[6, 3, 5]}
+          intensity={3.4}
+          color="#fff1dc"
+          castShadow
+          shadow-mapSize={[2048, 2048]}
+          shadow-camera-left={-3.4}
+          shadow-camera-right={3.4}
+          shadow-camera-top={3.4}
+          shadow-camera-bottom={-3.4}
+          shadow-camera-near={1}
+          shadow-camera-far={20}
+          shadow-bias={-0.0005}
+          shadow-normalBias={0.02}
+        />
+        <pointLight position={[-5, -2, -3]} intensity={5} color="#527bff" />
+
+        <Cosmos input={input} />
+        <ShootingStar delay={1} />
+        <ShootingStar delay={4} />
+        <ShootingStar delay={7} />
+
+        <Saturn input={input} />
+        <CameraRig input={input} reduced={reduced} />
+      </Canvas>
+    </div>
+  )
+}
