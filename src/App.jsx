@@ -1,61 +1,58 @@
 
 import SaturnScene from './three/SaturnScene'
 import './App.css'
-import { link } from 'motion/react-client'
-import { number } from 'motion'
 
 const projects = [
   {
     number: '01',
     name: 'MACHINA',
-    cartegory: 'Automotive Technology',
+    category: 'Automotive Technology',
     description:
        'An interactive automotive engineering platform exploring engines, transmissions, simulation and AI.',
     technologies: ['Three.js', 'JavaScript', 'Ollama'],
     link: 'https://github.com/njugunamark310-cloud/Machina',
     livesitelink: 'https://njugunamark310-cloud.github.io/Machina/',
-
   },
   {
     number: '02',
     name: 'StudyFlow',
-    cartegory: 'Productivity Application',
+    category: 'Productivity Application',
     description:
-     'A study dashboard for organising subjects, managing tasks and tracking learning progress.',  
+     'A study dashboard for organising subjects, managing tasks and tracking learning progress.',
     technologies: ['React', 'Vite', 'CSS'],
-    link:  'https://github.com/njugunamark310-cloud/StudyFlow',
+    link: 'https://github.com/njugunamark310-cloud/StudyFlow',
     livesitelink: 'https://njugunamark310-cloud.github.io/StudyFlow/',
   },
   {
     number: '03',
-    name: "Cofee R Us",
-    cartegory: 'E-commerce',
+    name: 'Cofee R Us',
+    category: 'E-commerce',
     description:
       'A coffee shopping experience with product management, filtering and an admin dashboard.',
-    technologies:  ['React', 'Tailwind CSS', 'React Router'],
+    technologies: ['React', 'Tailwind CSS', 'React Router'],
     link: 'https://github.com/njugunamark310-cloud/coffee-r-us',
     livesitelink: 'https://coffee-r-us.vercel.app/',
   },
   {
     number: '04',
     name: 'ChipicarsKE',
-    cartegory: 'Automotive Marketplace',
+    category: 'Automotive Marketplace',
     description:
       'A Kenyan vehicle marketplace for discovering, comparing and managing vehicles.',
     technologies: ['JavaScript', 'HTML', 'CSS'],
     link: 'https://github.com/njugunamark310-cloud/ChipicarsKE',
-    livesitelink: ' https://njugunamark310-cloud.github.io/ChipicarsKE/',
+    livesitelink: 'https://njugunamark310-cloud.github.io/ChipicarsKE/',
   },
   {
-  number: '05',
-  name: 'BMW',
-  category: 'Automotive Showcase',
-  description:
-    'A BMW-focused digital experience exploring automotive design, performance and engineering.',
-  technologies: ['HTML', 'CSS', 'JavaScript'],
-  link: 'https://github.com/njugunamark310-cloud/German-Timeless-designs',
-  livesitelink: 'https://njugunamark310-cloud.github.io/German-Timeless-designs/',
-},
+    number: '05',
+    name: 'BMW',
+    category: 'Automotive Showcase',
+    description:
+      'A BMW-focused digital experience exploring automotive design, performance and engineering.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    link: 'https://github.com/njugunamark310-cloud/German-Timeless-designs',
+    livesitelink: 'https://njugunamark310-cloud.github.io/German-Timeless-designs/',
+  },
 ]
 
 function App() {
@@ -104,23 +101,22 @@ function App() {
           <SaturnScene />
         </div>
 
-        <div className="hero-section">
+        <div className="hero-caption">
           <span>01 / THE JOURNEY BEGINS</span>
           <span>Explore the digital universe</span>
         </div>
 
         <div className="scroll-indicator">
           <span />
-          SCROLL TO EXPLORE 
+          SCROLL TO EXPLORE
         </div>
       </section>
 
-       <section id="about" className="about-section">
+      <section id="about" className="about-section">
         <div className="section-heading">
           <p>01-ABOUT ME</p>
           <span>THE PERSON BEHIND THE CODE</span>
         </div>
-
 
         <div className="about-content">
           <h2>
@@ -128,7 +124,7 @@ function App() {
             <br />
             <span>Builder at heart.</span>
           </h2>
-          
+
           <div className="about-description">
             <p>
               I'm Mark Njuguna, a developer interested in building
@@ -155,7 +151,7 @@ function App() {
 
         <div className="about-footer">
           <span>Based in Kenya</span>
-           <span>ALWAYS LEARNING · ALWAYS BUILDING</span>
+          <span>ALWAYS LEARNING · ALWAYS BUILDING</span>
         </div>
       </section>
 
@@ -169,20 +165,19 @@ function App() {
           <h2>
             ideas turned
             <br />
-          <span>into reality.</span>
+            <span>into reality.</span>
           </h2>
-           <p>
+          <p>
             A selection of experiments, applications and
             products I've worked on.
           </p>
-
         </div>
 
-         <div className="projects-grid">
+        <div className="projects-grid">
           {projects.map((project) => (
             <article className="project-card" key={project.number}>
               <div className="project-top">
-                <span>{project.number} / 06</span>
+                <span>{project.number} / 05</span>
                 <span>{project.category}</span>
               </div>
 
@@ -196,14 +191,24 @@ function App() {
                   ))}
                 </div>
 
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.name} on GitHub`}
-                >
-                  ↗
-                </a>
+                <div className="project-links">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.name} on GitHub`}
+                  >
+                    Code ↗
+                  </a>
+
+                  <a
+                    href={project.livesitelink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Live ↗
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -232,7 +237,7 @@ function App() {
         </h2>
 
         <a
-          href="mailto:YOUR_EMAIL_HERE"
+          href="mailto:njugunamark310@gmail.com"
           className="contact-button"
         >
           Get in touch <span>↗</span>
@@ -246,7 +251,7 @@ function App() {
             target="_blank"
             rel="noreferrer"
           >
-            GITHUB 
+            GITHUB
           </a>
         </footer>
       </section>
@@ -255,4 +260,3 @@ function App() {
 }
 
 export default App
-
