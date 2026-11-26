@@ -76,7 +76,38 @@ function App() {
       </nav>
 
       <section id="home" className="hero-section">
-        
+        <div className="hero-content">
+          <p className="eyebrow">
+            SOFTWARE ENGINEER <span>.</span> CREATIVE DEVELOPER
+            Obsessed with cars deeply and engines together with computers too and good at swimming.
+          </p>
+
+          <h1>
+            MARK
+            <br />
+            NJUGUNA<span>.</span>
+          </h1>
+
+          <p className="hero-description">
+            I am Obsessed with building cool projects and driven with a curious mind.
+            Personally I like cars and tech alot and I like building for fun.
+            I build digital experiences at the intersection
+            of technology, creativity and engineering.
+          </p>
+
+          <a href="#projects" className="explore-button">
+            Expolre my work <span>↓</span>
+          </a>
+        </div>
+
+        <div className="saturn-container">
+          <SaturnScene />
+        </div>
+
+        <div className="hero-section">
+          <span>01 / THE JOURNEY BEGINS</span>
+          <span>EXPLORING THE DIGITAL UNIVERSE</span>
+        </div>
       </section>
     </main>
   )
