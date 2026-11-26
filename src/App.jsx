@@ -178,12 +178,81 @@ function App() {
 
         </div>
 
+         <div className="projects-grid">
+          {projects.map((project) => (
+            <article className="project-card" key={project.number}>
+              <div className="project-top">
+                <span>{project.number} / 06</span>
+                <span>{project.category}</span>
+              </div>
 
+              <h3>{project.name}</h3>
+              <p>{project.description}</p>
 
-      
+              <div className="project-bottom">
+                <div className="tech-list">
+                  {project.technologies.map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+                </div>
 
-        
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${project.name} on GitHub`}
+                >
+                  ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <a
+          href="https://github.com/njugunamark310-cloud"
+          target="_blank"
+          rel="noreferrer"
+          className="all-projects-link"
+        >
+          View all repositories <span>↗</span>
+        </a>
+      </section>
+
+      <section id="contact" className="contact-section">
+        <div className="section-heading">
+          <p>03 — CONTACT</p>
+          <span>HAVE AN IDEA?</span>
+        </div>
+
+        <h2>
+          Let's build
+          <br />
+          <span>something meaningful.</span>
+        </h2>
+
+        <a
+          href="mailto:YOUR_EMAIL_HERE"
+          className="contact-button"
+        >
+          Get in touch <span>↗</span>
+        </a>
+
+        <footer className="site-footer">
+          <a href="#home" className="brand">MN.</a>
+          <span>DESIGNED & BUILT BY MARK NJUGUNA</span>
+          <a
+            href="https://github.com/njugunamark310-cloud"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GITHUB ↗
+          </a>
+        </footer>
       </section>
     </main>
   )
 }
+
+export default App
+
