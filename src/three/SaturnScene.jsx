@@ -35,3 +35,20 @@ function makePlanetTexture() {
     ctx.closePath()
     ctx.fill()
   }
+
+  // a few soft storm swirls
+  for (let i = 0; i < 6; i++) {
+    const x = Math.random() * w
+    const y = h * (0.3 + Math.random() * 0.4)
+    const g = ctx.createRadialGradient(x, y, 0, x, y, 30 + Math.random() * 30)
+    g.addColorStop(0, 'rgba(255,235,200,0.18)')
+    g.addColorStop(1, 'rgba(255,235,200,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(x - 80, y - 80, 160, 160)
+  }
+
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 8
+  return tex
+}
