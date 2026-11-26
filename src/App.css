@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: #f4f7ff;
+  background: #03050b;
+
+  --bg: #03050b;
+  --surface: rgba(12, 18, 32, 0.72);
+  --surface-light: rgba(255, 255, 255, 0.035);
+
+  --text: #f4f7ff;
+  --text-soft: #a3b0c8;
+  --muted: #8995ad;
+
+  --blue: #638bff;
+  --cyan: #65e3ff;
+  --violet: #9b7bff;
+
+  --line: rgba(255, 255, 255, 0.08);
+  --line-accent: rgba(105, 153, 255, 0.5);
+
+  --nav-h: 82px;
+  --gutter: max(7%, calc((100vw - 1320px) / 2));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --scroll: 0;
+  --mx: 70vw;
+  --my: 40vh;
+}

@@ -15,7 +15,7 @@ function makePlanetTexture() {
   c.height = h
   const ctx = c.getContext('2d')
 
-   const grad = ctx.createLinearGradient(0, 0, 0, h)
+  const grad = ctx.createLinearGradient(0, 0, 0, h)
   const stops = [
     '#8d7350', '#c9a875', '#e2c896', '#b99263', '#d8b985',
     '#a8845a', '#e6cf9f', '#c4a06e', '#ddc08c', '#9c7a52', '#7d6445',
@@ -101,7 +101,7 @@ function makeGlowTexture(color = '120,150,255') {
   ctx.fillRect(0, 0, 256, 256)
   return new THREE.CanvasTexture(c)
 }
-/* satrun and friends */
+/* Saturn and friends */
 
 function Atmosphere() {
   const material = useMemo(
@@ -278,6 +278,7 @@ function Saturn({ input }) {
       <Moon distance={4.6} speed={0.14} size={0.09} color="#9a8f84" offset={5.1} tilt={0.12} />
     </group>
   )
+}
 
 /* Deep space */
 function Nebula() {

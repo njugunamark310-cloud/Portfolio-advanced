@@ -25,7 +25,7 @@ const projects = [
   },
   {
     number: '03',
-    name: 'Cofee R Us',
+    name: 'Coffee R Us',
     category: 'E-commerce',
     description:
       'A coffee shopping experience with product management, filtering and an admin dashboard.',
@@ -76,7 +76,6 @@ function App() {
         <div className="hero-content">
           <p className="eyebrow">
             SOFTWARE ENGINEER <span>.</span> CREATIVE DEVELOPER
-            Obsessed with cars deeply and engines together with computers too and good at swimming.
           </p>
 
           <h1>
@@ -86,14 +85,13 @@ function App() {
           </h1>
 
           <p className="hero-description">
-            I am Obsessed with building cool projects and driven with a curious mind.
-            Personally I like cars and tech alot and I like building for fun.
-            I build digital experiences at the intersection
-            of technology, creativity and engineering.
+            I'm driven by curiosity and enjoy building useful projects.
+            I like cars, technology and creating digital experiences at the
+            intersection of creativity and engineering.
           </p>
 
           <a href="#projects" className="explore-button">
-            Expolre my work <span>↓</span>
+            Explore my work <span>↓</span>
           </a>
         </div>
 
