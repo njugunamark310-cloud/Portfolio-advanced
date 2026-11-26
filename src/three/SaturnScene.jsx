@@ -352,3 +352,19 @@ function Cosmos({ input }) {
     </group>
   )
 }
+
+/* code for the camera */
+/*  Camera: scroll-driven fly-through                                 */
+/*                                                                    */
+/*  Saturn stays at the origin. The camera orbits it and aims at a    */
+/*  point beside it, which slides the planet around the screen:       */
+/*    x  → where the planet sits horizontally (fraction of view width)*/
+/*    y  → vertical offset (fraction of view height)                  */
+/*    d  → distance, az/el → orbit angles                             */
+
+const KEYS = [
+  { p: 0.0,  x: -0.24, y: 0.0,   d: 8.4, az: -0.18, el: 0.14 }, // hero: planet on the right
+  { p: 0.33, x: -0.27, y: -0.04, d: 5.4, az: 0.55,  el: 0.28 }, // swoop in, rings sweep past
+  { p: 0.66, x: 0.0,   y: 0.14,  d: 7.6, az: -0.45, el: -0.06 }, // pull back, centered
+  { p: 1.0,  x: 0.0,   y: 0.3,   d: 3.5, az: 0.1,   el: 0.62 },  // finale: huge, looking over the rings
+]
