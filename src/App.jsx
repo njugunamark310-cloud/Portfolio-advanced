@@ -115,11 +115,47 @@ function App() {
         </div>
       </section>
 
-      <section id="about" className="about-section">
+       <section id="about" className="about-section">
         <div className="section-heading">
           <p>01-ABOUT ME</p>
           <span>THE PERSON BEHIND THE CODE</span>
         </div>
+
+
+        <div className="about-content">
+          <h2>
+            Curious mind.
+            <br />
+            <span>Builder at heart.</span>
+          </h2>
+          
+          <div className="about-description">
+            <p>
+              I'm Mark Njuguna, a developer interested in building
+              useful digital products and exploring how technology
+              can solve real-world problems.
+            </p>
+            <p>
+              My interests span web development, interactive 3D
+              experiences, automotive technology and artificial
+              intelligence. I enjoy learning by building and
+              turning ideas into working projects.
+            </p>
+
+            <a
+              href="https://github.com/njugunamark310-cloud"
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              Explore my GitHub <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+      
+
+        
       </section>
     </main>
   )
