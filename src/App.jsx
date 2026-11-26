@@ -246,7 +246,7 @@ function App() {
             target="_blank"
             rel="noreferrer"
           >
-            GITHUB ↗
+            GITHUB 
           </a>
         </footer>
       </section>
