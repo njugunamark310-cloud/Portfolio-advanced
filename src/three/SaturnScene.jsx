@@ -101,6 +101,7 @@ function makeGlowTexture(color = '120,150,255') {
   ctx.fillRect(0, 0, 256, 256)
   return new THREE.CanvasTexture(c)
 }
+/* satrun and friends */
 
 function Atmosphere() {
   const material = useMemo(
@@ -133,3 +134,147 @@ function Atmosphere() {
     </mesh>
   )
 }
+
+/** A field of tiny rocks on a flat disc. Used for ring dust and the outer belt. */
+function RockField({ count, inner, outer, thickness, size, speed, gap = null, hsl = [0.09, 0.25, 0.3] }) {
+  const ref = useRef()
+
+  useLayoutEffect(() => {
+    const dummy = new THREE.Object3D()
+    const col = new THREE.Color()
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2
+      let r = inner + Math.random() * (outer - inner)
+      if (gap) {
+        const t = (r - inner) / (outer - inner)
+        if (t > gap[0] && t < gap[1]) r += (gap[1] - gap[0]) * (outer - inner)
+      }
+      dummy.position.set(Math.cos(a) * r, (Math.random() - 0.5) * thickness, Math.sin(a) * r)
+      dummy.scale.setScalar(size[0] + Math.random() * (size[1] - size[0]))
+      dummy.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6)
+      dummy.updateMatrix()
+      ref.current.setMatrixAt(i, dummy.matrix)
+      col.setHSL(hsl[0], hsl[1], hsl[2] + Math.random() * 0.3)
+      ref.current.setColorAt(i, col)
+    }
+    ref.current.instanceMatrix.needsUpdate = true
+    ref.current.instanceColor.needsUpdate = true
+  }, [count, inner, outer, thickness, size, gap, hsl])
+
+  useFrame((_, d) => {
+    if (ref.current) ref.current.rotation.y += d * speed
+  })
+
+  return (
+    <instancedMesh ref={ref} args={[null, null, count]}>
+      <icosahedronGeometry args={[1, 0]} />
+      <meshStandardMaterial roughness={0.9} />
+    </instancedMesh>
+  )
+}
+
+function Moon({ distance, speed, size, color, tilt = 0, offset = 0, emissive = '#000' }) {
+  const pivot = useRef()
+  const mesh = useRef()
+  useFrame((_, d) => {
+    pivot.current.rotation.y += d * speed
+    mesh.current.rotation.y += d * 0.3
+  })
+  return (
+    <group rotation={[tilt, 0, 0]}>
+      <group ref={pivot} rotation={[0, offset, 0]}>
+        <mesh position={[distance, 0, 0]} ref={mesh}>
+          <sphereGeometry args={[size, 32, 32]} />
+          <meshStandardMaterial color={color} roughness={0.9} emissive={emissive} emissiveIntensity={0.15} />
+        </mesh>
+      </group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[distance - 0.003, distance + 0.003, 128]} />
+        <meshBasicMaterial color="#6e91ff" transparent opacity={0.12} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
+  )
+}
+
+function Saturn({ input }) {
+  const planet = useRef()
+  const system = useRef()
+
+  const planetTex = useMemo(makePlanetTexture, [])
+  const ringTex = useMemo(makeRingTexture, [])
+
+  // remap ring UVs from planar to radial so the texture runs inner → outer
+  const ringGeo = useMemo(() => {
+    const g = new THREE.RingGeometry(RING_INNER, RING_OUTER, 256, 1)
+    const pos = g.attributes.position
+    const uv = g.attributes.uv
+    const v = new THREE.Vector3()
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i)
+      uv.setXY(i, (v.length() - RING_INNER) / (RING_OUTER - RING_INNER), 0.5)
+    }
+    return g
+  }, [])
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime
+    const sp = input.current.sp
+    // the planet turns on its own and also spins as you scroll
+    planet.current.rotation.y = t * 0.05 + sp * 2.4
+    // slow tilt change while scrolling + gentle float
+    system.current.rotation.x = 0.35 + sp * 0.25
+    system.current.position.y = Math.sin(t * 0.4) * 0.05
+  })
+
+  return (
+    <group ref={system} rotation={[0.35, 0, -0.38]}>
+      <mesh ref={planet} castShadow receiveShadow>
+        <sphereGeometry args={[1.15, 96, 96]} />
+        <meshStandardMaterial map={planetTex} roughness={0.9} metalness={0.02} />
+      </mesh>
+      <Atmosphere />
+
+      {/* rings: they cast a striped shadow on the planet and receive the planet's shadow */}
+      <mesh geometry={ringGeo} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
+        <meshStandardMaterial
+          map={ringTex}
+          side={THREE.DoubleSide}
+          transparent
+          depthWrite={false}
+          roughness={0.95}
+        />
+        <meshDepthMaterial
+          attach="customDepthMaterial"
+          depthPacking={THREE.RGBADepthPacking}
+          map={ringTex}
+          alphaTest={0.35}
+        />
+      </mesh>
+
+      <RockField
+        count={1800}
+        inner={RING_INNER + 0.05}
+        outer={RING_OUTER - 0.05}
+        thickness={0.03}
+        size={[0.006, 0.024]}
+        speed={0.03}
+        gap={[0.6, 0.66]}
+        hsl={[0.1, 0.25, 0.45]}
+      />
+
+      {/* faint outer asteroid belt — adds depth when the camera swings past */}
+      <RockField
+        count={2600}
+        inner={5.4}
+        outer={7.8}
+        thickness={0.35}
+        size={[0.01, 0.04]}
+        speed={0.012}
+        hsl={[0.07, 0.18, 0.18]}
+      />
+
+      <Moon distance={3.3} speed={0.35} size={0.12} color="#d9a15a" emissive="#ff9a3c" offset={1} tilt={0.05} />
+      <Moon distance={3.9} speed={0.22} size={0.07} color="#e8f0ff" emissive="#9ec3ff" offset={3.4} tilt={-0.08} />
+      <Moon distance={4.6} speed={0.14} size={0.09} color="#9a8f84" offset={5.1} tilt={0.12} />
+    </group>
+  )
