@@ -278,3 +278,58 @@ function Saturn({ input }) {
       <Moon distance={4.6} speed={0.14} size={0.09} color="#9a8f84" offset={5.1} tilt={0.12} />
     </group>
   )
+
+/* Deep space */
+function Nebula() {
+  const blue = useMemo(() => makeGlowTexture('90,120,255'), [])
+  const violet = useMemo(() => makeGlowTexture('170,90,255'), [])
+  const teal = useMemo(() => makeGlowTexture('60,200,220'), [])
+  const rose = useMemo(() => makeGlowTexture('255,110,160'), [])
+  const props = (map, opacity = 1) => ({
+    map, opacity, transparent: true, depthWrite: false, fog: false,
+    blending: THREE.AdditiveBlending,
+  })
+  return (
+    <group>
+      <sprite position={[-24, 8, -40]} scale={[50, 50, 1]}><spriteMaterial {...props(violet)} /></sprite>
+      <sprite position={[26, -12, -45]} scale={[58, 58, 1]}><spriteMaterial {...props(blue)} /></sprite>
+      <sprite position={[6, 18, -55]} scale={[44, 44, 1]}><spriteMaterial {...props(teal, 0.6)} /></sprite>
+      <sprite position={[-30, -20, -35]} scale={[40, 40, 1]}><spriteMaterial {...props(rose, 0.35)} /></sprite>
+      <sprite position={[34, 14, -30]} scale={[36, 36, 1]}><spriteMaterial {...props(violet, 0.4)} /></sprite>
+    </group>
+  )
+}
+
+function ShootingStar({ delay = 0 }) {
+  const ref = useRef()
+  const state = useRef({ t: -delay, from: new THREE.Vector3(), dir: new THREE.Vector3() })
+
+  const reset = () => {
+    const s = state.current
+    s.from.set((Math.random() - 0.3) * 24, 4 + Math.random() * 7, -8 - Math.random() * 8)
+    s.dir.set(-1 - Math.random(), -0.5 - Math.random() * 0.5, 0).normalize()
+    s.t = -(2 + Math.random() * 6)
+  }
+
+  useFrame((_, d) => {
+    const s = state.current
+    s.t += d
+    if (s.t < 0) {
+      ref.current.visible = false
+      return
+    }
+    if (s.t > 1.2) return reset()
+    ref.current.visible = true
+    ref.current.position.copy(s.from).addScaledVector(s.dir, s.t * 16)
+    ref.current.rotation.z = Math.atan2(s.dir.y, s.dir.x)
+    ref.current.material.opacity = Math.sin((s.t / 1.2) * Math.PI)
+  })
+
+  return (
+    <mesh ref={ref} visible={false}>
+      <planeGeometry args={[2.6, 0.03]} />
+      <meshBasicMaterial color="#cfe0ff" transparent blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
+    </mesh>
+  )
+}
+
