@@ -153,6 +153,12 @@ function App() {
           </div>
         </div>
 
+        <div className="about-footer">
+          <span>Based in Kenya</span>
+           <span>ALWAYS LEARNING · ALWAYS BUILDING</span>
+        </div>
+      </section>
+
       
 
         
