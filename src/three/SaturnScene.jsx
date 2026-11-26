@@ -52,3 +52,52 @@ function makePlanetTexture() {
   tex.anisotropy = 8
   return tex
 }
+
+function makeRingTexture() {
+  const w = 1024
+  const h = 4
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  const ctx = c.getContext('2d')
+  const img = ctx.createImageData(w, h)
+
+  for (let x = 0; x < w; x++) {
+    const t = x / (w - 1)
+    let a =
+      t < 0.12 ? 0.18 :
+      t < 0.6 ? 0.55 + 0.4 * Math.sin(t * 9) :
+      t < 0.66 ? 0.04 :                       // Cassini division
+      t < 0.92 ? 0.62 : 0.2
+    a += Math.sin(t * 180) * 0.07 + Math.sin(t * 520) * 0.05 + (Math.random() - 0.5) * 0.08
+    a = Math.max(0, Math.min(1, a))
+    if (Math.abs(t - 0.88) < 0.006) a *= 0.15  // Encke gap
+
+    const shade = 0.78 + Math.sin(t * 60) * 0.1
+    for (let y = 0; y < h; y++) {
+      const i = (y * w + x) * 4
+      img.data[i] = 225 * shade
+      img.data[i + 1] = 200 * shade
+      img.data[i + 2] = 160 * shade
+      img.data[i + 3] = a * 255
+    }
+  }
+  ctx.putImageData(img, 0, 0)
+
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+function makeGlowTexture(color = '120,150,255') {
+  const c = document.createElement('canvas')
+  c.width = c.height = 256
+  const ctx = c.getContext('2d')
+  const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
+  g.addColorStop(0, `rgba(${color},0.55)`)
+  g.addColorStop(0.4, `rgba(${color},0.15)`)
+  g.addColorStop(1, `rgba(${color},0)`)
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 256)
+  return new THREE.CanvasTexture(c)
+}
