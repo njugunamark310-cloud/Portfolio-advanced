@@ -165,7 +165,20 @@ function App() {
           <span>A COLLECTION OF THINGS I'VE BUILT</span>
         </div>
 
-        
+        <div className="projects-intro">
+          <h2>
+            ideas turned
+            <br />
+          <span>into reality.</span>
+          </h2>
+           <p>
+            A selection of experiments, applications and
+            products I've worked on.
+          </p>
+
+        </div>
+
+
 
       
 
