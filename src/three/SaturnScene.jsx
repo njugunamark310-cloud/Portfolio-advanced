@@ -333,3 +333,22 @@ function ShootingStar({ delay = 0 }) {
   )
 }
 
+/**Everything far away drifts and turns as you scroll */
+
+function Cosmos({ input }) {
+  const group = useRef()
+  useFrame((state, d) => {
+    const sp = input.current.sp
+    group.current.rotation.y = sp * 0.7 + state.clock.elapsedTime * 0.004
+    group.current.rotation.x = sp * 0.18
+  })
+  return (
+    <group ref={group}>
+      <Stars radius={90} depth={60} count={4000} factor={4} saturation={0.5} fade speed={0.6} />
+      <Nebula />
+      <Sparkles count={240} scale={[18, 12, 18]} size={2} speed={0.25} opacity={0.8} color="#a9c8ff" />
+      <Sparkles count={110} scale={[12, 9, 12]} size={5} speed={0.15} opacity={0.5} color="#6e91ff" />
+      <Sparkles count={40} scale={[12, 7, 12]} size={6} speed={0.1} opacity={0.5} color="#ffcf8a" />
+    </group>
+  )
+}
