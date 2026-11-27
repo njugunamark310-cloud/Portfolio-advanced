@@ -115,3 +115,9 @@ textarea {
   pointer-events: none;
   background: var(--bg);
 }
+
+.saturn-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
