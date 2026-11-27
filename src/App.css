@@ -260,3 +260,34 @@ textarea {
   width: min(650px, 58%);
   animation: heroReveal 1s var(--ease) both;
 }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 30px;
+
+  color: var(--cyan);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+.hero-content h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(4.2rem, 9vw, 8.7rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.085em;
+  color: #f7f9ff;
+}
