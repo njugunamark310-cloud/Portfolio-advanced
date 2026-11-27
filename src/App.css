@@ -99,3 +99,19 @@ textarea {
   min-height: 100vh;
   overflow: hidden;
 }
+
+.portfolio > *:not(.saturn-bg):not(.saturn-container) {
+  position: relative;
+  z-index: 2;
+}
+
+.saturn-bg,
+.saturn-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+  background: var(--bg);
+}
