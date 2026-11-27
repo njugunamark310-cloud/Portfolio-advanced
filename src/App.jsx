@@ -249,7 +249,7 @@ function App() {
             target="_blank"
             rel="noreferrer"
           >
-            GITHUB
+                 
           </a>
         </footer>
       </section>
