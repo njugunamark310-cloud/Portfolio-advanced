@@ -243,3 +243,20 @@ textarea {
   background: rgba(99, 139, 255, 0.12);
 }
 
+.hero-section {
+  position: relative;
+  min-height: min(820px, calc(100vh - var(--nav-h)));
+  min-height: min(820px, calc(100svh - var(--nav-h)));
+
+  display: flex;
+  align-items: center;
+
+  padding: 100px var(--gutter) 135px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: min(650px, 58%);
+  animation: heroReveal 1s var(--ease) both;
+}
