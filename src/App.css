@@ -121,3 +121,24 @@ textarea {
   width: 100% !important;
   height: 100% !important;
 }
+
+.saturn-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 5, 11, 0.92) 0%,
+      rgba(3, 5, 11, 0.35) 45%,
+      rgba(3, 5, 11, 0.08) 100%
+    ),
+    linear-gradient(
+      0deg,
+      var(--bg) 0%,
+      transparent 25%,
+      transparent 75%,
+      rgba(3, 5, 11, 0.35) 100%
+    );
+}
