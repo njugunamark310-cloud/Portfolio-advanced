@@ -92,3 +92,10 @@ textarea {
 #root {
   min-height: 100vh;
 }
+
+.portfolio {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+}
