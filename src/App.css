@@ -291,3 +291,18 @@ textarea {
   letter-spacing: -0.085em;
   color: #f7f9ff;
 }
+
+.hero-content h1 span {
+  color: var(--cyan);
+  text-shadow: 0 0 35px rgba(101, 227, 255, 0.45);
+}
+
+.hero-description {
+  max-width: 440px;
+  margin-top: 34px;
+
+  color: var(--text-soft);
+  font-size: clamp(1rem, 1.4vw, 1.13rem);
+  line-height: 1.9;
+  letter-spacing: 0.005em;
+}
