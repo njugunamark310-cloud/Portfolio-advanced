@@ -553,3 +553,50 @@ textarea {
   line-height: 1.5;
 }
 
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.project-links a {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.project-links a:hover {
+  color: var(--cyan);
+}
+
+#contact h2 {
+  max-width: 700px;
+  margin-bottom: 35px;
+}
+
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+
+  padding: 15px 22px;
+
+  border: 1px solid rgba(101, 227, 255, 0.42);
+  border-radius: 3px;
+
+  color: white;
+  background: rgba(101, 227, 255, 0.06);
+
+  font-size: 0.83rem;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  background: rgba(101, 227, 255, 0.13);
+  box-shadow: 0 10px 35px rgba(101, 227, 255, 0.08);
+}
