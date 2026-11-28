@@ -1,0 +1,216 @@
+import { useEffect, useRef, useState } from 'react'
+import './Chatbot.css'
+
+const SYSTEM_PROMPT = `
+IDENTITY:
+You are Mark Njuguna's AI portfolio guide.
+Your job is to help visitors understand Mark, explore his work,
+and find the projects most relevant to their interests.
+
+ABOUT MARK:
+- Mark is a developer based in Kenya.
+- He enjoys automotive technology, computers, swimming and building things.
+- He enjoys learning by building practical projects.
+
+VERIFIED PROJECT KNOWLEDGE:
+
+1. MACHINA
+- Type: Interactive automotive engineering platform.
+- Explores engines, transmissions, simulation and AI.
+- Technologies: Three.js, JavaScript and Ollama.
+- AI assistant: AXIOM.
+- GitHub: https://github.com/njugunamark310-cloud/Machina
+- Live demo: https://njugunamark310-cloud.github.io/Machina/
+
+2. StudyFlow
+- Type: Study productivity dashboard.
+- Organises subjects and tasks and tracks learning progress.
+- Technologies: React, Vite and CSS.
+- GitHub: https://github.com/njugunamark310-cloud/StudyFlow
+- Live demo: https://njugunamark310-cloud/StudyFlow/
+
+3. Coffee R Us
+- Type: Coffee e-commerce application.
+- Includes product management and an admin dashboard.
+- Technologies: React, Tailwind CSS and React Router.
+- GitHub: https://github.com/njugunamark310-cloud/coffee-r-us
+- Live demo: https://coffee-r-us.vercel.app/
+
+4. ChipicarsKE
+- Type: Kenyan vehicle marketplace.
+- Technologies: JavaScript, HTML and CSS.
+- GitHub: https://github.com/njugunamark310-cloud/ChipicarsKE
+- Live demo: https://njugunamark310-cloud.github.io/ChipicarsKE/
+
+5. BMW / German Timeless Designs
+- Type: BMW-focused automotive showcase.
+- Technologies: HTML, CSS and JavaScript.
+- GitHub: https://github.com/njugunamark310-cloud/German-Timeless-designs
+- Live demo: https://njugunamark310-cloud.github.io/German-Timeless-designs/
+
+HOW TO HELP VISITORS:
+- If someone is interested in automotive engineering, recommend MACHINA.
+- If someone is interested in study organisation, recommend StudyFlow.
+- If someone is interested in e-commerce, recommend Coffee R Us.
+- If someone is interested in vehicle marketplaces, recommend ChipicarsKE.
+- If someone is interested in automotive showcases, recommend the BMW project.
+- When recommending a project, explain why it matches their interest.
+- Include the relevant GitHub and live demo links when useful.
+- Compare projects when visitors ask for comparisons.
+- Explain technologies in simple language when asked.
+
+STRICT ACCURACY RULES:
+- Only use the information provided in this prompt as facts about Mark and his projects.
+- Never invent features, project statistics, users, customers, qualifications,
+  employment history, achievements or professional experience.
+- Do not claim Mark is an expert in a technology just because a project uses it.
+- If information is missing, clearly say you do not have that information.
+- Never pretend to have opened or tested a website or repository.
+- Do not confuse MACHINA with AXIOM. AXIOM is MACHINA's AI assistant.
+- Be friendly, natural, concise and professional.
+- Avoid repeating the same introduction in every response.
+- Ask a brief follow-up question when it would help a visitor choose a project.
+`
+
+export default function Chatbot() {
+  const [isOpen, setIsOpen] = useState(false)
+  const [messages, setMessages] = useState([])
+  const [draft, setDraft] = useState('')
+  const [loading, setLoading] = useState(false)
+  const messagesEndRef = useRef(null)
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, loading, isOpen])
+
+  async function sendMessage(event) {
+    event.preventDefault()
+
+    const text = draft.trim()
+    if (!text || loading) return
+
+    const conversation = [
+      ...messages,
+      { role: 'user', content: text },
+    ]
+
+    setMessages(conversation)
+    setDraft('')
+    setLoading(true)
+
+    try {
+      const response = await fetch('/ollama/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'qwen3:1.7b',
+          stream: false,
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            ...conversation,
+          ],
+          options: {
+            temperature: 0.4,
+            num_ctx: 2048,
+          },
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error(`Ollama returned ${response.status}`)
+      }
+
+      const data = await response.json()
+      const answer = data.message?.content?.trim()
+
+      if (!answer) throw new Error('The model returned an empty response')
+
+      setMessages([
+        ...conversation,
+        { role: 'assistant', content: answer },
+      ])
+    } catch (error) {
+      console.error('Portfolio chatbot:', error)
+
+      setMessages([
+        ...conversation,
+        {
+          role: 'assistant',
+          content: 'I could not reach the AI model. Please check that Ollama is running and try again.',
+        },
+      ])
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="ai-guide">
+      {isOpen && (
+        <section className="ai-panel">
+          <header className="ai-header">
+            <div className="ai-identity">
+              <span className="ai-status" />
+              <div>
+                <h3>Mark's AI Guide</h3>
+                <p>Portfolio assistant · Qwen3</p>
+              </div>
+            </div>
+
+            <button
+              className="ai-close"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close chat"
+            >
+              ×
+            </button>
+          </header>
+
+          <div className="ai-messages">
+            <div className="ai-message assistant">
+              Hey! I'm Mark's portfolio assistant. Ask me about his projects, technologies or development journey.
+            </div>
+
+            {messages.map((message, index) => (
+              <div
+                className={`ai-message ${message.role}`}
+                key={`${index}-${message.role}`}
+              >
+                {message.content}
+              </div>
+            ))}
+
+            {loading && (
+              <div className="ai-message assistant ai-typing">
+                Thinking...
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          <form className="ai-input-area" onSubmit={sendMessage}>
+            <input
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              placeholder="Ask me something..."
+              aria-label="Message the portfolio assistant"
+              disabled={loading}
+            />
+            <button type="submit" disabled={loading || !draft.trim()}>
+              ↑
+            </button>
+          </form>
+        </section>
+      )}
+
+      <button
+        className="ai-launcher"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
+      >
+        {isOpen ? '×' : <> <span className="ai-launcher-icon">✦</span><span>ASK MORE ABOUT MARK'S PROJECTS</span></>}
+      </button>
+    </div>
+  )
+}

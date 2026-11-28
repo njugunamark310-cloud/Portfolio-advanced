@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 .ai-guide {
   position: fixed;
   right: 28px;
@@ -333,4 +335,167 @@ body .ai-guide .ai-panel::after {
   body .ai-guide .ai-panel {
     animation: none;
   }
+}
+
+
+
+/* Premium AI typography: Space Grotesk + Inter */
+
+.ai-guide,
+.ai-guide button,
+.ai-guide input {
+  font-family: 'Inter', sans-serif;
+}
+
+.ai-guide .ai-header h3,
+.ai-guide .ai-launcher,
+.ai-guide .ai-close {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.ai-guide .ai-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.ai-guide .ai-header p {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ai-guide .ai-messages {
+  font-family: 'Inter', sans-serif;
+}
+
+.ai-guide .ai-message {
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.12px;
+  overflow-wrap: anywhere;
+}
+
+.ai-guide .ai-message.user {
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.ai-guide .ai-input-area input {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ai-guide .ai-input-area input::placeholder {
+  font-family: 'Inter', sans-serif;
+  opacity: 0.65;
+}
+
+.ai-guide .ai-input-area button {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.ai-guide .ai-launcher {
+  font-weight: 600;
+  letter-spacing: 1.25px;
+}
+
+
+/* Qwen markdown response formatting */
+
+/* Qwen markdown response formatting */
+.ai-guide .ai-message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ai-guide .ai-message-content p {
+  margin: 0;
+  line-height: inherit;
+}
+
+.ai-guide .ai-message-content h2,
+.ai-guide .ai-message-content h3,
+.ai-guide .ai-message-content h4 {
+  margin: 5px 0 0;
+  color: #f3f7ff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ai-guide .ai-message-content h2 { font-size: 16px; }
+.ai-guide .ai-message-content h3 { font-size: 14.5px; }
+.ai-guide .ai-message-content h4 { font-size: 13.5px; }
+
+.ai-guide .ai-message-content strong {
+  color: #f5f8ff;
+  font-weight: 650;
+}
+
+.ai-guide .ai-message-content ul,
+.ai-guide .ai-message-content ol {
+  margin: 0;
+  padding-left: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-guide .ai-message-content li {
+  padding-left: 2px;
+  line-height: 1.65;
+}
+
+.ai-guide .ai-message-content li::marker {
+  color: #76bfff;
+}
+
+.ai-guide .ai-message-content a {
+  color: #83c8ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(131, 200, 255, 0.45);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.ai-guide .ai-message-content a:hover {
+  color: #c1e5ff;
+}
+
+.ai-guide .ai-message-content code {
+  padding: 2px 5px;
+  border: 1px solid rgba(139, 190, 235, 0.16);
+  border-radius: 5px;
+  background: rgba(4, 14, 27, 0.7);
+  color: #a9d8ff;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.ai-guide .ai-message-content pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 11px 12px;
+  overflow-x: auto;
+  border: 1px solid rgba(139, 190, 235, 0.16);
+  border-radius: 9px;
+  background: rgba(4, 14, 27, 0.78);
+}
+
+.ai-guide .ai-message-content pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c9e4ff;
+  font-size: 12px;
+  line-height: 1.6;
 }
