@@ -298,6 +298,27 @@ export default function Chatbot() {
             <div ref={messagesEndRef} />
           </div>
 
+
+{messages.length === 0 && !loading && (
+  <div className="ai-suggestions">
+    <p className="ai-suggestions-label">START A CONVERSATION</p>
+    {[
+      "Explore Mark's projects",
+      "Tell me about MACHINA",
+      "What technologies does Mark use?"
+    ].map((prompt) => (
+      <button
+        key={prompt}
+        type="button"
+        className="ai-suggestion"
+        onClick={() => setDraft(prompt)}
+      >
+        <span>{prompt}</span>
+        <span className="ai-suggestion-arrow">↗</span>
+      </button>
+    ))}
+  </div>
+)}
           <form className="ai-input-area" onSubmit={sendMessage}>
             <input
               value={draft}

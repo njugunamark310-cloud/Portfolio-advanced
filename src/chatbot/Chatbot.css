@@ -499,3 +499,172 @@ body .ai-guide .ai-panel::after {
   font-size: 12px;
   line-height: 1.6;
 }
+
+
+/* PREMIUM CHAT POLISH V2 */
+
+.ai-panel {
+  width: min(390px, calc(100vw - 100px));
+  border: 1px solid rgba(150, 190, 220, 0.17);
+  background: rgba(8, 15, 27, 0.97);
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.48),
+    0 0 35px rgba(65, 155, 220, 0.07);
+}
+
+.ai-header {
+  border-bottom: 1px solid rgba(150, 190, 220, 0.10);
+}
+
+.ai-messages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 160, 200, 0.35) transparent;
+}
+
+.ai-message {
+  max-width: 88%;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.ai-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 4px 18px 18px;
+  animation: ai-suggestions-in 0.45s ease both;
+}
+
+.ai-suggestions-label {
+  margin: 0 0 3px;
+  color: #8295ad;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.ai-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  color: #dce8f5;
+  background: rgba(91, 139, 184, 0.08);
+  border: 1px solid rgba(130, 175, 215, 0.14);
+  border-radius: 10px;
+  text-align: left;
+  font: 500 12px Inter, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.ai-suggestion:hover {
+  background: rgba(65, 175, 225, 0.13);
+  border-color: rgba(75, 195, 240, 0.48);
+  transform: translateX(3px);
+}
+
+.ai-suggestion-arrow {
+  color: #55c9ed;
+  font-size: 15px;
+}
+
+.ai-input-area {
+  border-top: 1px solid rgba(150, 190, 220, 0.10);
+}
+
+.ai-input-area button {
+  transition: background 0.2s ease, box-shadow 0.2s ease,
+              transform 0.2s ease;
+}
+
+.ai-input-area button:hover {
+  background: #42bce8;
+  box-shadow: 0 0 22px rgba(55, 185, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+.ai-guide:has(.ai-panel) .ai-launcher {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes ai-suggestions-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .ai-panel {
+    width: calc(100vw - 28px);
+    max-width: none;
+    right: 14px;
+    left: 14px;
+    bottom: 14px;
+    top: auto;
+    transform: none;
+    max-height: min(75vh, 680px);
+  }
+
+  .ai-suggestions {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-suggestions,
+  .ai-suggestion {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* DESKTOP CHATBOT - EXPANDED SIZE */
+
+@media (min-width: 901px) {
+  .ai-panel {
+    width: 500px;
+    height: 760px;
+    max-height: 85vh;
+    border-radius: 20px;
+  }
+
+  .ai-header {
+    min-height: 82px;
+    padding: 22px 24px;
+  }
+
+  .ai-messages {
+    flex: 1;
+    min-height: 0;
+    padding: 26px 24px;
+  }
+
+  .ai-message {
+    max-width: 90%;
+    font-size: 14px;
+  }
+
+  .ai-input-area {
+    min-height: 88px;
+    padding: 18px 22px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 850px) {
+  .ai-panel {
+    height: 82vh;
+    max-height: 82vh;
+  }
+}
