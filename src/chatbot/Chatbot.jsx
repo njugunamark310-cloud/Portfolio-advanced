@@ -187,6 +187,30 @@ export default function Chatbot() {
   const [draft, setDraft] = useState('')
   const [loading, setLoading] = useState(false)
   const messagesEndRef = useRef(null)
+  const panelRef = useRef(null)
+
+  function minimizeChat() {
+    const panel = panelRef.current
+
+    if (!panel || !panel.animate) {
+      setIsOpen(false)
+      return
+    }
+
+    const animation = panel.animate(
+      [
+        { transform: "translateX(0)", opacity: 1 },
+        { transform: "translateX(45px)", opacity: 0 }
+      ],
+      {
+        duration: 260,
+        easing: "ease-in",
+        fill: "forwards"
+      }
+    )
+
+    animation.onfinish = () => setIsOpen(false)
+  }
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -256,7 +280,7 @@ export default function Chatbot() {
   return (
     <div className="ai-guide">
       {isOpen && (
-        <section className="ai-panel">
+        <section className="ai-panel" ref={panelRef}>
           <header className="ai-header">
             <div className="ai-identity">
               <span className="ai-status" />
@@ -266,13 +290,25 @@ export default function Chatbot() {
               </div>
             </div>
 
-            <button
-              className="ai-close"
-              onClick={() => setIsOpen(false)}
-              aria-label="Close chat"
-            >
-              ×
-            </button>
+            <div className="ai-header-actions">
+              <button
+                className="ai-minimize"
+                onClick={minimizeChat}
+                aria-label="Minimize chat"
+                title="Minimize"
+              >
+                →
+              </button>
+
+              <button
+                className="ai-close"
+                onClick={() => setIsOpen(false)}
+                aria-label="Close chat"
+                title="Close"
+              >
+                ×
+              </button>
+            </div>
           </header>
 
           <div className="ai-messages">
