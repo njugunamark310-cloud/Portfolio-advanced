@@ -1062,3 +1062,90 @@ textarea {
   background: rgba(20, 32, 55, 0.55);
 }
 
+
+
+
+/* GitHub showcase section */
+.github-section {
+  position: relative;
+  padding: 110px 7%;
+  margin: 0 7%;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.github-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+  padding: 65px 0 35px;
+}
+
+.github-eyebrow {
+  color: #83caff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.github-content h2 {
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: 0.98;
+  letter-spacing: -5px;
+  font-weight: 700;
+  margin: 0 0 28px;
+}
+
+.github-content h2 span {
+  color: #9eafcc;
+}
+
+.github-description {
+  max-width: 480px;
+  color: rgba(224, 233, 246, 0.7);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+.github-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 17px 23px;
+  border: 1px solid rgba(115, 190, 255, 0.55);
+  background: rgba(24, 67, 105, 0.35);
+  color: #f3f8ff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 250ms ease, transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.github-button:hover {
+  background: rgba(42, 112, 172, 0.55);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(49, 139, 220, 0.2);
+}
+
+.github-arrow {
+  color: #8dccff;
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  .github-section {
+    margin: 0 4%;
+    padding: 65px 7%;
+  }
+
+  .github-content {
+    padding-top: 45px;
+  }
+
+  .github-content h2 {
+    letter-spacing: -2px;
+  }
+}

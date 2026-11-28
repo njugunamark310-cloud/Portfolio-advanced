@@ -223,9 +223,41 @@ function App() {
         </a>
       </section>
 
+      <section id="github" className="github-section">
+        <div className="section-heading">
+          <p>03 — OPEN SOURCE</p>
+          <span>THE CODE BEHIND THE IDEAS</span>
+        </div>
+
+        <div className="github-content">
+          <p className="github-eyebrow">BUILD. EXPERIMENT. SHARE.</p>
+
+          <h2>
+            Explore my
+            <br />
+            <span>GitHub.</span>
+          </h2>
+
+          <p className="github-description">
+            Take a closer look at my projects, explore the code,
+            and follow my journey as I continue building and learning.
+          </p>
+
+          <a
+            href="https://github.com/njugunamark310-cloud"
+            target="_blank"
+            rel="noreferrer"
+            className="github-button"
+          >
+            <span>Explore my GitHub</span>
+            <span className="github-arrow">↗</span>
+          </a>
+        </div>
+      </section>
+
       <section id="contact" className="contact-section">
         <div className="section-heading">
-          <p>03 — CONTACT</p>
+          <p>04 — CONTACT</p>
           <span>HAVE AN IDEA?</span>
         </div>
 
