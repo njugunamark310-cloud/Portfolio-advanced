@@ -1,3 +1,4 @@
+import Chatbot from './chatbot/Chatbot'
 
 import SaturnScene from './three/SaturnScene'
 import './App.css'
@@ -253,6 +254,7 @@ function App() {
           </a>
         </footer>
       </section>
+          <Chatbot />
     </main>
   )
 }
