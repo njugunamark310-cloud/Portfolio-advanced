@@ -227,7 +227,10 @@ export default function Chatbot() {
       { role: 'user', content: text },
     ]
 
-    setMessages(conversation)
+    setMessages([
+      ...conversation,
+      { role: 'assistant', content: '' },
+    ])
     setDraft('')
     setLoading(true)
 
@@ -237,7 +240,7 @@ export default function Chatbot() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: 'qwen3:1.7b',
-          stream: false,
+          stream: true,
           messages: [
             { role: 'system', content: SYSTEM_PROMPT },
             ...conversation,
@@ -253,15 +256,56 @@ export default function Chatbot() {
         throw new Error(`Ollama returned ${response.status}`)
       }
 
-      const data = await response.json()
-      const answer = data.message?.content?.trim()
+      if (!response.body) {
+        throw new Error('Streaming is not supported by this response')
+      }
 
-      if (!answer) throw new Error('The model returned an empty response')
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+      let answer = ''
 
-      setMessages([
-        ...conversation,
-        { role: 'assistant', content: answer },
-      ])
+      function processLine(line) {
+        if (!line.trim()) return
+
+        const chunk = JSON.parse(line)
+        const token = chunk.message?.content || ''
+
+        if (token) {
+          answer += token
+          setMessages([
+            ...conversation,
+            { role: 'assistant', content: answer },
+          ])
+        }
+      }
+
+      while (true) {
+        const { value, done } = await reader.read()
+
+        if (value) {
+          buffer += decoder.decode(value, { stream: true })
+
+          const lines = buffer.split('\n')
+          buffer = lines.pop() || ''
+
+          for (const line of lines) {
+            processLine(line)
+          }
+        }
+
+        if (done) break
+      }
+
+      buffer += decoder.decode()
+
+      if (buffer.trim()) {
+        processLine(buffer)
+      }
+
+      if (!answer.trim()) {
+        throw new Error('The model returned an empty response')
+      }
     } catch (error) {
       console.error('Portfolio chatbot:', error)
 
@@ -283,7 +327,7 @@ export default function Chatbot() {
         <section className="ai-panel" ref={panelRef}>
           <header className="ai-header">
             <div className="ai-identity">
-              <span className="ai-status" />
+              <span className={`ai-status ${loading ? 'is-thinking' : ''}`} />
               <div>
                 <h3>Mark's AI Guide</h3>
                 <p>Portfolio assistant · Qwen3</p>
@@ -325,9 +369,18 @@ export default function Chatbot() {
               </div>
             ))}
 
-            {loading && (
-              <div className="ai-message assistant ai-typing">
-                Thinking...
+            {loading && messages[messages.length - 1]?.role !== 'assistant' && (
+              <div className="ai-message assistant ai-thinking" role="status" aria-label="AI is thinking">
+                <span className="ai-thinking-core">
+                  <span className="ai-thinking-ring" />
+                  <span className="ai-thinking-center" />
+                </span>
+                <span className="ai-thinking-label">Thinking</span>
+                <span className="ai-thinking-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
               </div>
             )}
 

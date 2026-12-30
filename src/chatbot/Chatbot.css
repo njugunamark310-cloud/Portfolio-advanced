@@ -881,3 +881,111 @@ body .ai-guide .ai-panel::after {
     gap: 7px;
   }
 }
+
+
+/* AI THINKING ANIMATION */
+
+.ai-guide .ai-thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 43px;
+  padding: 10px 14px;
+  animation: ai-thinking-in 0.3s ease both;
+}
+
+.ai-thinking-core {
+  position: relative;
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  place-items: center;
+}
+
+.ai-thinking-ring {
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(105, 207, 255, 0.65);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ai-ring-spin 2.2s linear infinite;
+}
+
+.ai-thinking-center {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #78d8ff;
+  box-shadow: 0 0 8px #50caff, 0 0 16px rgba(80, 202, 255, 0.55);
+  animation: ai-core-breathe 1.8s ease-in-out infinite;
+}
+
+.ai-thinking-label {
+  color: #b9cde0;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.ai-thinking-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ai-thinking-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #78d8ff;
+  opacity: 0.25;
+  animation: ai-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.ai-thinking-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-thinking-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.ai-guide .ai-status.is-thinking {
+  animation: ai-status-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ai-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ai-core-breathe {
+  50% {
+    transform: scale(1.35);
+    box-shadow: 0 0 12px #50caff, 0 0 20px rgba(80, 202, 255, 0.65);
+  }
+}
+
+@keyframes ai-dot-pulse {
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+@keyframes ai-status-pulse {
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 10px rgba(80, 202, 255, 0.8);
+  }
+}
+
+@keyframes ai-thinking-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-thinking-ring,
+  .ai-thinking-center,
+  .ai-thinking-dots i,
+  .ai-guide .ai-status.is-thinking {
+    animation: none !important;
+  }
+}
